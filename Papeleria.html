@@ -1,0 +1,127 @@
+<!DOCTYPE html> <!-- Documento HTML5 -->
+<html lang="es"> <!-- Idioma español -->
+<head>
+  <meta charset="UTF-8"> <!-- Acentos y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a celulares -->
+  <title>Papelería Arcoíris | Útiles escolares y copias</title> <!-- Título de la pestaña -->
+  <meta name="description" content="Papelería Arcoíris: útiles escolares, copias e impresiones a buen precio. Conoce productos, horarios y contacto."> <!-- Resumen para buscadores -->
+  <meta name="keywords" content="papelería, útiles escolares, copias, impresiones"> <!-- Palabras clave -->
+  <meta name="author" content="Noemi Gabriela Nuñez"> <!-- Autor: pon tu nombre -->
+  <meta name="robots" content="index, follow"> <!-- Permite indexar -->
+  <link rel="stylesheet" href="styles.css"> <!-- Conecta el CSS -->
+</head>
+<body>
+
+  <header class="encabezado"> <!-- Encabezado -->
+    <a class="marca" href="#inicio"> <!-- Enlace interno al inicio -->
+      <img src="arcoiris2.jpg" alt="Logotipo de Papelería Arcoíris" width="48" height="48">
+      <span><em><big>Papelería Arcoíris</big></em></span>
+    </a>
+    <nav> <!-- Menú de navegación -->
+      <ul>
+        <li><a href="#nosotros"><em><b>Nosotros</b></em></a></li> <!-- Enlaces internos -->
+        <li><a href="#productos"><em><b>Productos</b></em></a></li>
+        <li><a href="#horarios"><em><b>Horarios</b></em></a></li>
+        <li><a href="#testimonios"><em><b>Testimonios</b></em></a></li>
+        <li><a href="#contacto"><em><b>Contacto</b></em></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main> <!-- Contenido principal -->
+
+    <section id="inicio" class="hero">
+      <div>
+        <h1><big>¡Todo para tu regreso a clases!</big></h1>
+        <p><em>Útiles escolares, copias e impresiones con atención amable y precios justos.</em></p>
+      </div>
+      <!--Tarjeta reversible-->
+      <div class="flip" tabindex="0"><div class="flip-inner"><div class="flip-frente">
+    <img src="images.jpg" alt="primera imagen" width="640" height="400">
+      </div>
+    <div class="flip-atras">
+        <img src="imagen3.jpg" alt="segunda imagen" width="640" height="400">
+    </div>
+    </div></div>
+    </section>
+
+    <section id="nosotros"> <!-- a) Explicación del negocio -->
+      <h2>¿Quiénes somos?</h2>
+      <p>Somos una papelería familiar con más de 10 años acompañando a estudiantes, maestros y oficinas. Ofrecemos productos de calidad y un servicio rápido.</p>
+      <br>
+      <h3>Ventajas</h3>
+      <ul> <!-- Lista desordenada -->
+        <li>Precios accesibles y promociones semanales.</li>
+        <li>Gran variedad de marcas.</li>
+        <li>Copias e impresiones en minutos.</li>
+      </ul>
+    </section>
+
+    
+    <section id="productos"> <!-- c) Productos y servicios -->
+      <h2>Productos y servicios que ofrecemos</h2>
+      <div class="columnas">
+        <div>
+          <h3>Productos</h3>
+          <ul>
+            <li>Cuadernos y libretas</li>
+            <li>Plumas, lápices y colores</li>
+            <li>Mochilas y loncheras</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Servicios</h3>
+          <ol> <!-- Lista ordenada -->
+            <li>Copias blanco y negro y a color</li>
+            <li>Impresiones y engargolado</li>
+            <li>Enmicado y recargas</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="horarios"> <!-- Tabla -->
+      <h2>Horarios</h2>
+      <table>
+        <tr><th>Día</th><th>Horario</th></tr> <!-- th: encabezado -->
+        <tr><td>Lunes a viernes</td><td>8:00 a.m. - 8:00 p.m.</td></tr> <!-- td: dato -->
+        <tr><td>Sábado y domingo</td><td>9:00 a.m. - 3:00 p.m.</td></tr>
+      </table>
+    </section>
+
+    <section id="testimonios"> <!-- d) Testimoniales -->
+      <h2>Testimonios</h2>
+      <div class="columnas">
+        <article class="tarjeta">
+          <blockquote>"Siempre encuentro todo lo de la lista escolar a buen precio."</blockquote>
+          <p><strong>— Lucia Castañeda, Madre</strong></p>
+        </article>
+        <article class="tarjeta">
+          <blockquote>"Las impresiones salen rápidas y con muy buena calidad."</blockquote>
+          <p><strong>— Miguel F., estudiante</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto"> <!--Contacto -->
+      <h2>Contacto</h2>
+      <address>
+        <p>Calle Los Arcos #123, Col. Ticomán</p>
+        <p>Tel: <a href="tel:+524423205786">442 320 5786</a></p>
+        <p>Correo: <a href="mailto:contacto@papeleriaarcoiris.com">contacto@papeleriaarcoiris.com</a></p>
+      </address>
+      <p>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a> | <!-- Externo 1 -->
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Ubicación en Maps</a> <!-- Externo 2 -->
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="pie"> <!-- Pie de página (obligatorio) -->
+    <img src="Imagen2.jpg" alt="UNIQ" width="80" height="80">
+    <p><strong>Proyecto escolar</strong> elaborado por Noemi Gabriela Nuñez Castañeda<br>Universidad Internacional de Querétaro · Desarrollo web básico · 2026</p>
+  </footer>
+
+</body>
+</html>
