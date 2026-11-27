@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Portafolio | Desarrollo Web Básico</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="indice" aria-label="Índice">
+    <h2>Índice</h2>
+    <a href="#inicio">Inicio</a>
+    <a href="#perfil">Mi perfil</a>
+    <a href="#trabajos">Mis trabajos</a>
+    <a href="#conclusion">Conclusión</a>
+  </nav>
+
+  <main>
+    <!-- 1. Sección inicial -->
+    <header id="inicio" class="portada">
+      <h1>Mi Portafolio Digital</h1>
+      <h2>Desarrollo Web Básico</h2>
+      <p>Alumno: TU NOMBRE COMPLETO<br>Ingeniería en Sistemas Computacionales</p>
+    </header>
+
+    <!-- 2. Perfil y razón del portafolio -->
+    <section id="perfil" class="tarjeta">
+      <h2>Sobre mí</h2>
+      <p>Escribe aquí 2 o 3 líneas sobre tu perfil profesional: carrera, intereses, lo que quieres lograr.</p>
+      <h3>¿Por qué creé este portafolio?</h3>
+      <p>Escribe aquí la razón: recopilar y presentar las prácticas y proyectos del cuatrimestre.</p>
+    </section>
+
+    <!-- 3. Trabajos en orden cronológico (del más antiguo al más reciente) -->
+    <section id="trabajos" class="tarjeta">
+      <h2>Trabajos del cuatrimestre</h2>
+      <div class="trabajos">
+
+        <article class="trabajo">
+          <a href="Practica1.html"><img src="img/practica1.png" alt="Captura de la Práctica 1"></a>
+          <div>
+            <time datetime="2026-09-15">15 de septiembre de 2026</time>
+            <h3><a href="Practica1.html">Práctica 1: Primera página en HTML</a></h3>
+            <p>Descripción de máximo dos renglones sobre lo que hiciste en este trabajo.</p>
+          </div>
+        </article>
+
+        <article class="trabajo">
+          <a href="Practica2.html"><img src="img/practica2.png" alt="Captura de la Práctica 2"></a>
+          <div>
+            <time datetime="2026-10-20">20 de octubre de 2026</time>
+            <h3><a href="Practica2.html">Práctica 2: Estilos con CSS</a></h3>
+            <p>Descripción de máximo dos renglones sobre lo que hiciste en este trabajo.</p>
+          </div>
+        </article>
+
+        <!-- Copia y pega un bloque <article> por cada trabajo nuevo -->
+
+      </div>
+    </section>
+
+    <!-- 4. Conclusión: escríbela tú con tus propias palabras -->
+    <section id="conclusion" class="tarjeta">
+      <h2>Conclusión</h2>
+      <h3>Reflexión sobre el trabajo desarrollado</h3>
+      <p>(Escribe aquí tu reflexión)</p>
+      <h3>Problemas que enfrenté y cómo los solucioné</h3>
+      <p>(Escribe aquí tus problemas y soluciones)</p>
+      <h3>Aprendizaje obtenido</h3>
+      <p>(Escribe aquí lo que aprendiste)</p>
+    </section>
+  </main>
+
+  <script src="js/funciones.js"></script>
+</body>
+</html>
