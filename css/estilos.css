@@ -15,7 +15,7 @@ body {
   display: block; color: #fff; text-decoration: none;
   padding: 14px 10px; border-radius: 6px;
 }
-.indice a:hover, .indice a.activo { background: #2a4a7f; }
+.indice a:hover, .indice a.activo { background: #F5276C; }
 .indice a:focus-visible { outline: 2px solid #fff; }
 
 main { margin-left: 240px; }
