@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cotización | Papelería Arcoíris</title><link rel="stylesheet" href="Papeleria.css"></head>
+<body>
+<header class="encabezado"><a class="marca" href="Papeleria.html"><img src="arcoiris2.jpg" alt="Logo" width="48" height="48"><span><em><big>Papelería Arcoíris</big></em></span></a></header>
+<section>
+  <div id="titulo"><h2>Cotización de servicios</h2></div>
+  <form id="f" novalidate>
+    Nombre: <input id="nombre"><span class="error"></span> <!--Texto -->
+    Correo: <input id="email" type="email"><span class="error"></span> <!--Email -->
+    <hr>
+    <div id="filas"></div> <!--lista desplegable y números) -->
+    <button type="button" id="agregar">+ Agregar producto</button><br>
+    <div id="attrs"> <!--Checkbox -->
+      <label><input type="checkbox"> Entrega a domicilio</label>
+      <label><input type="checkbox"> Servicio urgente</label>
+      <label><input type="checkbox"> Requiero factura</label>
+    </div><span class="error"></span>
+    <p>Total: <b id="total">$0.00</b></p>
+    <button>Enviar cotización</button>
+    <button type="button" id="cancelar">Cancelar cotización</button> <!--Cancelacion de cotización -->
+  </form>
+  <div id="ok" hidden style="text-align: center"> <!--Confirmación -->
+    <p id="msg"></p>
+    <button style="margin-top: 1rem; background: var(--azul); color: rgb(205, 141, 231); border: none; border-radius: 6px; cursor: pointer" onclick="location.href='Papeleria.html'">Volver a la página principal</button>
+  </div>
+</section>
+<footer class="pie"><p>Proyecto escolar · Noemi Gabriela Nuñez Castañeda</p></footer>
+<script>
+var f = document.getElementById("f"), n = 0, visibles = 2;
+function $(id) { return document.getElementById(id); }
+
+//Crea 4 productos value de cada opción = precio)
+var opciones = '<option value="">-- Selecciona --<option value="1">Colores 12pz($50)<option value="3">Kit de pinceles($55)<option value="35">Paquete hojas blancas ($35)<option value="38">Cuaderno cuadro grande ($38)<option value="350">Mochila ($350)';
+for (var i = 1; i <= 4; i++) {
+  $("filas").innerHTML += '<div id="r' + i + '"' + (i > 2 ? ' hidden' : '') + '>Producto ' + i + ': <select id="p' + i + '">' + opciones + '</select><span class="error"></span> Cantidad: <input id="c' + i + '" type="number"><span class="error"></span> Subtotal: <b id="s' + i + '">$0.00</b><hr></div>';
+}
+
+ // muestra el siguiente producto
+$("agregar").onclick = function () { 
+  $("r" + ++visibles).hidden = false;
+  if (visibles == 4) this.hidden = true;
+};
+
+//precio x cantidad y total
+function calcular() { 
+  var t = 0;
+  for (var i = 1; i <= 4; i++) {
+    var s = $("p" + i).value * $("c" + i).value;
+    $("s" + i).textContent = "$" + s.toFixed(2);
+    t += s;
+  }
+  $("total").textContent = "$" + t.toFixed(2);
+  return t;
+}
+f.oninput = f.onchange = calcular;
+
+
+//mensaje rojo y cuadro en rojo
+function err(campo, msg) { 
+  campo.nextElementSibling.textContent = msg;
+  campo.style.border = msg ? "2px solid red" : "";
+  campo.style.background = msg ? "#ffeaea" : "";
+  if (msg) n++;
+}
+
+//Mensajes de error en cada recuadro
+f.onsubmit = function (e) {
+  e.preventDefault(); n = 0;
+  err($("nombre"), $("nombre").value.trim().length < 3 ? "Escribe tu nombre." : "");
+  err($("email"), /^\S+@\S+\.\S+$/.test($("email").value) ? "" : "Escribe un correo válido.");
+  for (var i = 1; i <= 4; i++) {
+    var p = $("p" + i), c = $("c" + i), usado = i < 2 || p.value || c.value; // solo el producto 1 es obligatorio; del 2 al 4 son opcionales
+    err(p, usado && !p.value ? "Elige un producto." : "");
+    err(c, usado && !(c.value >= 1 && c.value <= 999 && c.value % 1 == 0) ? "Elige una cantidad." : "");
+  }
+  err($("attrs"), f.querySelector("#attrs :checked") ? "" : "Marca al menos un atributo.");
+  if (n) return;
+  $("msg").textContent = "¡Cotización enviada! Gracias, " + $("nombre").value + ". Total: $" + calcular().toFixed(2) + ".";
+  f.hidden = true; $("ok").hidden = false; $("titulo").style.textAlign = "center"; // centra el título en la confirmación
+};
+$("cancelar").onclick = function () { f.reset(); location.href = "Papeleria.html"; };
+</script>
+</body></html>

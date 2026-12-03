@@ -1,0 +1,61 @@
+/* Colores y fuente en un solo lugar */
+:root { --rojo: #281aaa; --azul: #4b43de; --crema: #79d5f9; --amarillo: #c280f5; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; } /* Quita márgenes por defecto */
+
+body { font-family:'Times New Roman', Times, serif, sans-serif; color: #000000; background: var(--crema); line-height: 1.6; } /* Fuente, color y fondo */
+img { max-width: 100%; height: auto; display: block; } /* Imágenes nunca se salen */
+a { color: #150aab; } /* Color de enlaces */
+ul, ol { padding-left: 1.4rem; } /* Sangría de listas */
+
+/* Encabezado y menú con Flexbox */
+.encabezado { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 0.8rem 5%; background: var(--azul); }
+.marca { display: flex; align-items: center; gap: 0.5rem; color: #000000; text-decoration: none; font-weight: bold; font-size: 1.2rem; }
+nav ul { display: flex; gap: 1rem; list-style: none; padding: 0; flex-wrap: wrap; } /* Menú en fila sin viñetas */
+nav a { color: #070606; text-decoration: none; }
+nav a:hover { color: var(--amarillo); } /* Cambia al pasar el mouse */
+
+/* Secciones */
+section { max-width: 1000px; margin: 0 auto; padding: 2.5rem 5%; }
+h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+h2 { font-size: 1.6rem; margin-bottom: 0.8rem; border-bottom: 4px solid var(--rojo); display: inline-block; } /* Título con línea roja */
+h3 { margin: 0.8rem 0 0.3rem; }
+p { margin-bottom: 0.8rem; }
+
+/* Bienvenida: texto e imagen lado a lado */
+.hero { display: flex; align-items: center; gap: 2rem; max-width: none; background: var(--amarillo); }
+.hero > * { flex: 1; }
+
+/* Columnas y tarjetas */
+.columnas { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.columnas > * { flex: 1; min-width: 250px; }
+.tarjeta { background: #faf8f8; border: 2px solid var(--amarillo); border-radius: 12px; padding: 1rem; }
+blockquote { font-style: italic; margin-bottom: 0.5rem; }
+
+/* Tabla */
+table { width: 100%; border-collapse: collapse; background: #fafaf8; }
+th, td { border: 1px solid #0a0a0a; padding: 0.7rem; text-align: left; }
+th { background: var(--azul); color: #0c0b0b; }
+
+address { font-style: normal; }
+
+/* Pie de página */
+.pie { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 5%; background: var(--azul); color: #141111; text-align: center; }
+
+/* Media Query: pantallas de 768px o menos (tablets y celulares) */
+@media (max-width: 768px) {
+  .hero { flex-direction: column; text-align: center; } /* Texto arriba, imagen abajo */
+  .encabezado { justify-content: center; }
+  h1 { font-size: 1.8rem; }
+}
+/*Diseño del reverso de la primer imagen*/
+.flip { perspective: 1000px; flex: 1; }
+.flip-inner { position: relative; width: 100%; aspect-ratio: 8 / 5; transition: transform 0.8s; transform-style: preserve-3d; }
+.flip:hover .flip-inner, .flip:focus .flip-inner { transform: rotateY(180deg); }
+.flip-frente, .flip-atras { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; overflow: hidden; }
+.flip-atras { transform: rotateY(180deg); }
+.flip-frente img, .flip-atras img { width: 100%; height: 100%; object-fit: cover; }
+
+/*Formulario de cotización */
+.error { color: red; font-weight: bold; display: block; }
+input, select, button { font-size: 1rem; margin: 0.3rem; padding: 0.4rem; }
